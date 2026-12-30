@@ -14,7 +14,7 @@ A CPU is enough. A CUDA GPU is used automatically if PyTorch sees one.
 
 ## 2. Run order
 
-**Default horizons.** `config.HORIZONS = [1, 3, 7, 14, 30]` (all lead times, Reviewer 1 comment M1). For the one-day forecast only, run `HORIZONS=1 python main.py`.
+**Default horizons.** `config.HORIZONS = [1, 3, 7, 14, 30]` For the one-day forecast only, run `HORIZONS=1 python main.py`.
 
 **Validation gate (v12, on by default).** For each horizon, step 3 measures how much the learned RAWSE weights reduce the forward-chained out-of-fold error relative to the equal-weight mean, using the validation block only (the test set is never touched). If the pooled gain over the 7 districts is at least `GATE_MIN_OOF_GAIN_PCT = 0.5` % (config.py), RAWSE uses the learned weights at that horizon; otherwise it uses equal weights. The decision is logged as `[gate] H…`, saved to `cache/gate.csv` and reported in T22b (per horizon), T22d (per district and horizon) and T22c (other thresholds). The ungated learned weights are always reported as the ablation variant `RAWSE_NoGate`.
 
@@ -160,7 +160,7 @@ outputs/
   tables/   T01_data_provenance_POWER_variables.csv ... T53_performance_by_year_class_dry_wet.csv
   figures/  F01_district_points_MERRA2_cells.png ... F37_rolling_origin_skill_by_year.png   (300 dpi, >= 12 pt)
   ALL_TABLES.xlsx      same tables, one sheet each, plus an INDEX sheet
-  MANIFEST.md / manifest.csv   caption + reviewer comments answered, for every file
+  MANIFEST.md / manifest.csv  
   KEY_RESULTS.md       headline numbers for the response letter
   predictions/         every forecast for validation, calibration and test (single source of all numbers)
   cache/               weights, OOF curves, scalers (train-only winsor limits), run info
